@@ -1,118 +1,93 @@
-# MacBook 上离线安装 Matt Pocock Skills
+# Matt Pocock 技能快速入门｜macOS 和 Windows
 
-适用于 macOS 上的 VS Code + GitHub Copilot。以个人安装为例，所有本地项目都能用，业务仓库里不会多出技能文件。全程无需 Git、Node.js、管理员权限或在线插件市场。
+同一间会议室，上一场 10 点结束，下一场能从 10 点开始吗？用 `grill-me` 把“不能重复预订”问清楚，再决定怎样写代码。
 
-**先确认手里有两样东西**：这份指南和 Matt Pocock 的技能压缩包。只上传本文可以在 GitHub 上阅读，无法仅凭本文安装整套技能。离线指复制安装这一步。使用 Copilot 云端模型仍需登录并连接公司允许的服务。
-
-## 1. 在能访问上游的环境准备文件
-
-如果公司已经分发了审核过的 ZIP，直接跳到第 2 节。
-
-1. 打开 [mattpocock/skills](https://github.com/mattpocock/skills)，点击绿色 **Code → Download ZIP**。也可[下载 main 分支 ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip)。Safari 若自动解压，在“下载”里找 `skills-main` 文件夹。
-2. 在公司允许访问的 GitHub 仓库中，点 **Add file → Upload files**，拖入本 Markdown 文件，点 **Commit changes**。已有 README 的仓库可保留当前文件名。新建的专用仓库可把本文改名为 `README.md`，让首页直接显示指南。
-3. 如果公司批准通过该仓库分发第三方代码，按仓库许可保留原始文件和许可信息，把经审核的 ZIP 一并上传，并在提交说明里记下上游版本。若该仓库只允许放文档，就在本文顶部写明公司内部软件库中的 ZIP 下载位置。
-4. 在公司 Mac 上用浏览器打开仓库，点 ZIP 文件，再点 **Download raw file** 或下载图标。若使用内部软件库，从那里取包即可。不需要让 Copilot 访问 GitHub。
-
-> 建议保存已审核的原始 ZIP。上面的 main 下载链接会随上游更新，不能保证下次下载到同一版本。
-
-## 2. 用 Finder 安装到当前用户
-
-### 打开来源目录
-
-双击 ZIP 解压，进入 **skills-main → skills**。如果解压后的外层文件夹名称不同，找到同时包含 `engineering` 和 `productivity` 的那一层即可。保留这个窗口。
-
-### 打开安装目录
-
-1. 在 Finder 中按 **⌘ N** 打开第二个窗口，再按 **⇧ ⌘ G**（前往文件夹）。
-2. 粘贴下面这一行，按回车。
-
-   ```text
-   ~/.copilot/skills/
-   ```
-
-3. 如果提示找不到目录，按 **⌘ 空格**，输入“终端”并打开。复制下面两行，粘贴后按回车。第一行仅创建缺少的目录，第二行用 Finder 打开它。
-
-   ```bash
-   mkdir -p "$HOME/.copilot/skills"
-   open "$HOME/.copilot/skills"
-   ```
-
-### 复制两次
-
-| 在来源窗口打开 | 复制什么 | 粘贴到 |
-| --- | --- | --- |
-| `skills-main/skills/engineering/` | 按 ⌘ A、⌘ C，复制里面所有技能文件夹 | 在目标窗口按 ⌘ V |
-| `skills-main/skills/productivity/` | 同样复制里面所有技能文件夹 | 在同一个目标窗口按 ⌘ V |
-
-遇到同名文件夹先选“跳过”，避免覆盖自己改过的版本。**复制分类里面的技能文件夹，保留每个技能的完整内容。** 不要只拿单独的 Markdown 文件。
-
-打开目标窗口确认能逐层找到下面三个文件。Finder 中可按 **⌘ ⇧ .** 显示或隐藏以点开头的目录。
+## 先选工作流
 
 ```text
-~/.copilot/skills/grill-me/SKILL.md
-~/.copilot/skills/grilling/SKILL.md
-~/.copilot/skills/setup-matt-pocock-skills/SKILL.md
+个人电脑   Codex 主力编辑和 AI 开发 → Cursor 辅助复核（可选）→ Codex 修正
+           VS Code 仅作可选普通编辑器，不使用 AI 或 Copilot
+
+公司电脑   VS Code 看代码、开终端 → OpenCode 开发 → 人工检查差异
 ```
 
-如果路径中夹着 `engineering/` 或 `productivity/`，把里面的技能文件夹移到 `~/.copilot/skills/` 下。`grill-me` 会用到 `grilling`，所以两者都要保留。
+两条路线各自独立，macOS 和 Windows 都适用。每台电脑按当前用户安装一次，各项目共用。个人电脑无需为 Cursor 或 VS Code 再装一套技能。公司电脑只使用获批的工具、模型和软件源，代码、日志和对话留在获批环境内。
 
-## 3. 在 Copilot 里做一次不改代码的测试
+## 1. 安装与检查
 
-1. 打开 VS Code，选择 **File → Open Folder…**，先打开一个本地测试文件夹。
-2. 按 **⇧ ⌘ P**，输入并执行 `Developer: Reload Window`。
-3. 打开 Copilot Chat，新建会话。选择 **Copilot**，如果界面有模式菜单，选 **Agent**。点击输入框附近的模型名，从公司已开放的模型中选一个支持工具调用的模型。
-4. 手动输入 `/grill`，在候选列表里选 **grill-me**。再粘贴下面的内容并发送。
+在仓库外打开终端（macOS 用“终端”，Windows 用 PowerShell）。以下命令在终端执行。只选本机对应的路线。
 
-   ```text
-   我想做一个会议室预订工具，同一间会议室不能重复预订。
-   请用中文每次只追问一个关键问题，并给出你建议的答案。
-   这次只讨论需求，不写文件，不执行命令。
-   ```
+### 个人电脑 · Codex 官方插件
 
-**成功标志**：菜单中能选到 `/grill-me`，发送后能在聊天的技能或工具活动中看到加载记录，随后收到一个具体问题。仅凭模型会追问，无法确认技能已经加载。
+先用已安装的 Codex CLI 检查现状。
 
-**试另一个模型**：新建会话，点模型名换成另一个可用模型，再选择同一个技能并发送同样的问题。无需重新复制文件。若只能选 Auto 或没有预期模型，检查公司开放的模型范围。
+```sh
+codex plugin marketplace list
+codex plugin list
+```
 
-## 4. 在实际项目里使用
+按 [Matt Pocock 官方安装说明](https://github.com/mattpocock/skills#installation-30-second-setup) 操作。市场已有 `mattpocock` 就跳过第一行，插件已安装就跳过第二行。列表中仅显示可用不代表已安装。旧版手动副本要先核对来源并保留自己的改动，再移除重复项。
 
-先用 VS Code 打开项目根目录。工程类技能建议每个仓库初始化一次。初始化可能写入项目配置，首次可以在测试分支试用。
+```sh
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+```
 
-在输入框选取以下命令，再输入要求。
+再次运行上面的两条列表命令，确认市场来源为 `mattpocock/skills`，插件已安装并启用。重启 Codex 后新建会话。插件由 Codex 管理，启动时检查更新。若 CLI 不认识命令，先检查 `codex plugin --help` 和版本。安装失败时保留报错，不再叠加其他安装方式。
+
+### 公司电脑 · VS Code + OpenCode
+
+在 VS Code 的“终端 → 新建终端”中，确认公司允许使用 Node.js、npx 和上游软件源后，按 [上游的其他代理安装方式](https://github.com/mattpocock/skills) 和 [Skills CLI 用户级选项](https://github.com/vercel-labs/skills) 执行。
+
+```sh
+npx skills@latest add mattpocock/skills -a opencode -g
+npx skills@latest list -a opencode -g
+```
+
+`-g` 指当前用户。选择整套技能，包含 `grill-me`、`grilling` 和 `setup-matt-pocock-skills`。检查列表，再在终端运行 `opencode`。如果公司限制外部来源，请使用管理员批准的分发渠道。无需安装个人路线的 Codex 插件。
+
+## 2. 第一次调用
+
+在仓库外建两个同级空文件夹 `skills-test-a` 和 `skills-test-b`。先在 A 启动新会话。下面的内容输入代理对话框。
+
+- **个人电脑**　在 Codex 输入 `$`，选择 `mattpocock-skills:grill-me`，也可用 `/skills` 查找。若依赖没有加载，可在提示开头同时点名 `$mattpocock-skills:grill-me` 和 `$mattpocock-skills:grilling`。
+- **公司电脑**　在 OpenCode 输入“请用 skill 工具加载 grill-me”，再接下方示例。
 
 ```text
-/setup-matt-pocock-skills
-使用本地 Markdown 管理任务，不连接外部工单系统。
-设计文档放 docs/design，架构决策放 docs/adr，任务放 docs/tasks。
-用中文与我交流，项目文档使用英文。
-先列出准备创建或修改的文件，等我确认后再写入。不要提交或推送。
+请使用 grill-me 帮我梳理会议室预订需求。同一间会议室不能重复预订。
+用中文每次只问一个关键问题，给出建议答案，等我回答再继续。
+只讨论需求，不写文件，不执行命令。
 ```
 
-初始化完成后，根据需要单独使用下面的命令。先从第一条开始，讨论清楚再进入下一步。
+> **代理**　上一场 10 点结束，下一场能从 10 点开始吗？我建议允许，两场没有重叠。
+> 
+> **你**　允许。结束和开始时间相同不算冲突。
+> 
+> **代理**　如果两人同时抢订同一时段呢？我建议只保留先成功的那笔。
 
-| 想做什么 | 在 Copilot Chat 里输入 |
+## 3. 换项目验证
+
+在 B 另开新会话，重复调用。两个目录都不放项目技能，也不用初始化项目。
+
+| 工具 | 在 A 和 B 分别检查 |
 | --- | --- |
-| 梳理需求和边界 | `/grill-with-docs 请逐项确认预订冲突、取消和超时规则，先讨论再更新文档。` |
-| 形成规格说明 | `/to-spec 把当前讨论整理成英文规格和可验证的验收标准，只保存在本地。` |
-| 拆成开发任务 | `/to-tickets 按可独立验证的功能拆分，标明依赖和测试场景，只生成本地任务。` |
-| 评审已有代码 | `/improve-codebase-architecture 只评审预订模块，列出最值得改的三个问题和对应代码位置，先不修改源码。` |
+| Codex | 查看技能详情或读取记录，核对来源为同一 `mattpocock-skills@mattpocock` 插件及其技能文件。 |
+| OpenCode | 展开 `skill` 工具结果，核对技能 ID 和同一用户级基础目录，参见 [OpenCode 技能说明](https://opencode.ai/docs/skills/)。 |
 
-## 5. 如果没有看到技能
+`grill-me` 会转交给 `grilling`。分别记录实际加载的技能。只有名称或追问内容时，记为“来源未核实”。若来源指向旧副本，先检查重复安装。初次体验无需运行会写入项目文件的 `setup-matt-pocock-skills`。
 
-| 现象 | 处理方式 |
-| --- | --- |
-| 输入 `/` 没有看到技能 | 确认当前是 Copilot 会话。在命令面板搜索 `Chat: Configure Skills` 查看识别结果，再检查第 2 节的三个完整路径。 |
-| 能看到 grill-me，看不到 grilling | 部分辅助技能只供模型调用，不一定出现在斜杠菜单中。先确认文件存在。 |
-| 个人目录没生效 | 在测试项目根目录新建 `.github/skills/`，把 `grill-me` 和 `grilling` 两个完整目录复制进去，新建会话重试。不要把测试副本提交到业务仓库。 |
-| 个人和项目目录都无效 | 核对公司分发的 VS Code 和 Copilot 版本，请管理员确认是否允许本地 Agent Skills。 |
-| 菜单可用，但执行失败 | 查看聊天里的工具错误。需要命令行、外部工单系统或子代理的步骤取决于公司授权和本机环境。先用第 3 节的纯对话例子定位问题。 |
+## 4. 实战交接
 
-**更新或卸载**：更新前把旧技能目录备份到技能扫描目录之外，再替换对应文件夹。卸载时只移走本次复制的文件夹，保留其他技能和项目文档。
+先确认需求。同一工作目录一次只让一个代理写文件，审阅者只提意见。
 
-**如果改用 OpenCode**：将同一批完整技能文件夹放到个人目录 `~/.agents/skills/` 或项目目录 `.opencode/skills/`。只用 Copilot 时不需要这一步。
+### 个人电脑
 
-## 官方参考
+1. 交给 Codex：“允许相邻时段，拒绝重叠。请实现并补测试，列出改动文件和测试结果，不提交。”
+2. 等 Codex 停止写入，按需用 Cursor 辅助只读复核：“检查当前差异，重点看跨时段重叠、相邻边界和并发抢订。列出文件、行号和漏测场景，不改文件。”也可直接人工检查。
+3. 将确认的问题交回 Codex：“补上两个请求同时预订的测试，确认只有一个成功，报告结果。”核对差异和测试输出。
 
-- [Matt Pocock Skills 使用说明和最新命令](https://github.com/mattpocock/skills)
-- [VS Code Agent Skills 目录、调用与验证](https://code.visualstudio.com/docs/agent-customization/agent-skills)
-- [GitHub 网页上传文件](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
-- [OpenCode 技能目录](https://opencode.ai/docs/skills/)
+### 公司电脑
+
+1. 交给 OpenCode：“只改预订校验和相关测试，允许相邻时段，拒绝重叠。完成后报告差异和测试结果，不提交。”
+2. 在 VS Code 人工检查差异。另开 OpenCode 只读审阅会话：“只审查上轮差异，检查 9–10 点与 10–11 点能否共存、9:30–10:30 是否被拒绝。只报告问题，不写文件。”
+3. 人工确认后回到原会话修正，再复查测试结果。
