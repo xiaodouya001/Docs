@@ -2,7 +2,7 @@
 
 这份说明根据 [mattpocock/skills](https://github.com/mattpocock/skills) 的官方 README 和各技能文档整理，用来回答一件事：常用技能分别是干什么的，什么时候该用哪一个。
 
-技能本身是给编程代理读的步骤说明。你在对话里点名一个技能，代理按那份说明做事。安装方法见同目录的 [Matt-Pocock-Skills-Mac.md](./Matt-Pocock-Skills-Mac.md)，以及上游仓库的 [Installation](https://github.com/mattpocock/skills#installation-30-second-setup)。
+技能本身是给编程代理读的步骤说明。你在对话里点名一个技能，代理按那份说明做事。安装方法见同目录的 [快速入门](./matt-pocock-skills-quickstart.md)，以及上游仓库的 [Installation](https://github.com/mattpocock/skills#installation-30-second-setup)。
 
 ## 先记住三件事
 
