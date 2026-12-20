@@ -1,12 +1,8 @@
-# Docs
+# matt-pocock-skills-docs
 
 本仓库存放 Matt Pocock skills 文档，以及本仓库的 Agent config。
 
 ## Language
-
-**Docs**:
-这个仓库本身。只收 Matt Pocock skills 的 **Quickstart**、**Handbook**，以及 **Agent config**。
-_Avoid_: 文档库, 业务文档仓库
 
 **skill**:
 给 agent 读的步骤说明。用户点名，或当前任务匹配时，agent 按这份说明做事。
