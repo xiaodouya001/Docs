@@ -2,7 +2,7 @@
 
 这份说明根据 [mattpocock/skills](https://github.com/mattpocock/skills) 的官方 README 和各 skill 文档整理，用来回答一件事：常用 skills 分别是干什么的，什么时候该用哪一个。
 
-skill 本身是给编程 agent 读的步骤说明。你在对话里点名一个 skill，agent 按那份说明做事。安装方法见同目录的 [Quickstart](./matt-pocock-skills-quickstart.md)，以及上游 repo 的 [Installation](https://github.com/mattpocock/skills#installation-30-second-setup)。公司电脑也可以按 Quickstart 下载上游 source archive，解压后把 skill 文件夹复制到用户级目录。
+skill 本身是给编程 agent 读的步骤说明。你在对话里点名一个 skill，agent 按那份说明做事。安装方法见同目录的 [Quickstart](./matt-pocock-skills-quickstart.md)，以及上游 repo 的 [Installation](https://github.com/mattpocock/skills#installation-30-second-setup)。公司电脑也可以按 Quickstart 下载上游 source archive，解压后运行本 repo 的复制脚本，把 skill 文件夹放到用户级目录。
 
 ## 先记住三件事
 

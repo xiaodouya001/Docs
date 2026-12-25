@@ -52,52 +52,32 @@ npx skills@latest list -a opencode -g
 
 #### 下载解压包后复制
 
-公司电脑上的解压和复制不需要 npx、npm registry，也不需要再访问 GitHub。本 repo 不附带 skills 压缩包。请直接下载上游 [mattpocock/skills](https://github.com/mattpocock/skills) 的 source archive。已核对该 ZIP 含有复制所需的 skill 文件夹。
+公司电脑上的解压和复制不需要 npx、npm registry，也不需要再访问 GitHub。本 repo 不附带 skills 压缩包。请直接下载上游 [mattpocock/skills](https://github.com/mattpocock/skills) 的 source archive。已核对该 ZIP 含有复制所需的 skill 文件夹。复制由本 repo 的脚本完成：macOS 用 shell 脚本，Windows 用 PowerShell 脚本。一份 shell 脚本不能在 Windows 上直接运行，所以不要在 Windows 上跑 `.sh`。
 
 1. 取得 ZIP。可在公司电脑下载；若这台电脑不能访问下载地址，就在能下载的环境取得后，再把 ZIP 拷到公司电脑。
    - 当前 main：[skills main ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip)
    - 或打开 [mattpocock/skills](https://github.com/mattpocock/skills)，点 **Code → Download ZIP**
    - 若要固定版本，到 [Releases](https://github.com/mattpocock/skills/releases) 下载对应 tag 的 Source code (zip)
-2. 解压 ZIP。顶层目录名通常是 `skills-main`；tag 包则是 `skills-<version>`。进入同时包含 `engineering` 和 `productivity` 的 `skills` 目录。
-3. 只复制这两个目录里带 `SKILL.md` 的完整 skill 文件夹。不要只复制 Markdown，不要复制 `engineering/README.md` 或 `productivity/README.md`，也不要把 `engineering`、`productivity` 整层当成一个 skill。`setup-matt-pocock-skills` 还依赖同目录里的其他文件，所以必须复制整个文件夹。
-4. 把这些 skill 文件夹粘贴到当前用户的目标目录。`~` 是当前用户的 home directory，见 [OpenCode skills 说明](https://opencode.ai/docs/skills/)。当前公司在线安装使用 Skills CLI 的 `-g`，对应目录是 `~/.agents/skills/`，见 [Skills CLI 支持的 agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。OpenCode 也会搜索该目录。只放这一处，避免同一 skill ID 出现两份。
+2. 解压 ZIP。顶层目录名通常是 `skills-main`；tag 包则是 `skills-<version>`。同时准备好本 repo，脚本在 `scripts/`。
+3. 在本 repo 根目录运行对应脚本，把解压后的目录传进去。脚本会把 `skills/engineering` 和 `skills/productivity` 里带 `SKILL.md` 的完整 skill 文件夹复制到当前用户目录 `~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`）。同名文件夹会跳过，避免覆盖自己改过的版本。复制结束后，脚本会检查 `grill-me`、`grilling` 和 `setup-matt-pocock-skills` 是否都有 `SKILL.md`；缺文件时以非零状态退出。`~` 是当前用户的 home directory，见 [OpenCode skills 说明](https://opencode.ai/docs/skills/)。当前公司在线安装使用 Skills CLI 的 `-g`，对应目录也是 `~/.agents/skills/`，见 [Skills CLI 支持的 agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。OpenCode 也会搜索该目录。只放这一处，避免同一 skill ID 出现两份。
 
-| 系统 | 目标目录 | 怎样打开 |
-| --- | --- | --- |
-| macOS | `~/.agents/skills/` | Finder 按 **⇧ ⌘ G**，粘贴该路径后回车。目录不存在时，先在“终端”执行 `mkdir -p "$HOME/.agents/skills"`。 |
-| Windows | `%USERPROFILE%\.agents\skills\` | 文件资源管理器地址栏粘贴该路径后回车。目录不存在时，先在 PowerShell 执行 `New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"`。 |
-
-同名文件夹先跳过，避免覆盖自己改过的版本。复制完成后，目标目录中应能直接看到 `grill-me`、`grilling`、`setup-matt-pocock-skills` 这些 skill 文件夹，而不是再套一层 `engineering` 或 `productivity`。
-
-5. 先核对这些文件存在：
-
-```text
-macOS    ~/.agents/skills/grill-me/SKILL.md
-         ~/.agents/skills/grilling/SKILL.md
-         ~/.agents/skills/setup-matt-pocock-skills/SKILL.md
-
-Windows  %USERPROFILE%\.agents\skills\grill-me\SKILL.md
-         %USERPROFILE%\.agents\skills\grilling\SKILL.md
-         %USERPROFILE%\.agents\skills\setup-matt-pocock-skills\SKILL.md
-```
-
-macOS 可在“终端”执行：
+macOS，在“终端”执行：
 
 ```sh
-ls "$HOME/.agents/skills/grill-me/SKILL.md" \
-   "$HOME/.agents/skills/grilling/SKILL.md" \
-   "$HOME/.agents/skills/setup-matt-pocock-skills/SKILL.md"
+sh scripts/copy-skills.sh "$HOME/Downloads/skills-main"
 ```
 
-Windows 可在 PowerShell 执行：
+把 `"$HOME/Downloads/skills-main"` 换成你实际解压出来的目录。若下载的是 tag 包，目录名会类似 `skills-1.3.2`。
+
+Windows，在 PowerShell 执行：
 
 ```powershell
-Get-Item "$HOME\.agents\skills\grill-me\SKILL.md",
-         "$HOME\.agents\skills\grilling\SKILL.md",
-         "$HOME\.agents\skills\setup-matt-pocock-skills\SKILL.md"
+powershell -File .\scripts\copy-skills.ps1 -Source "$HOME\Downloads\skills-main"
 ```
 
-然后新开 OpenCode session，按第 2 节做第一次调用。展开 `skill` 工具结果，确认加载的是 `grill-me`，且来源目录是上面的用户级目录。复制安装后不要再跑 `npx skills list`。
+把 `"$HOME\Downloads\skills-main"` 换成你实际解压出来的目录。
+
+4. 脚本成功退出后，新开 OpenCode session，按第 2 节做第一次调用。展开 `skill` 工具结果，确认加载的是 `grill-me`，且来源目录是上面的用户级目录。复制安装后不要再跑 `npx skills list`。
 
 ## 2. 第一次调用
 
