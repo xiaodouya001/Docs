@@ -37,14 +37,67 @@ codex plugin add mattpocock-skills@mattpocock
 
 ### 公司电脑 · VS Code + OpenCode
 
-在 VS Code 的“终端 → 新建终端”中，确认公司允许使用 Node.js、npx 和上游 registry 后，按 [上游的其他 agent 安装方式](https://github.com/mattpocock/skills) 和 [Skills CLI 用户级选项](https://github.com/vercel-labs/skills) 执行。
+无需安装个人路线的 Codex plugin。公司允许 Node.js、npx 和上游 registry 时，用下面的在线安装。否则用解压包复制安装。两种方式只选一种，不要叠加。
+
+#### 允许 npx 时
+
+在 VS Code 的“终端 → 新建终端”中，按 [上游的其他 agent 安装方式](https://github.com/mattpocock/skills) 和 [Skills CLI 用户级选项](https://github.com/vercel-labs/skills) 执行。
 
 ```sh
 npx skills@latest add mattpocock/skills -a opencode -g
 npx skills@latest list -a opencode -g
 ```
 
-`-g` 指当前用户。选择整套 skills，包含 `grill-me`、`grilling` 和 `setup-matt-pocock-skills`。检查列表，再在 terminal 运行 `opencode`。如果公司限制外部来源，请使用管理员批准的分发渠道。无需安装个人路线的 Codex plugin。
+`-g` 指当前用户。选择整套 skills，包含 `grill-me`、`grilling` 和 `setup-matt-pocock-skills`。检查列表，再在 terminal 运行 `opencode`。
+
+#### 下载解压包后复制
+
+公司电脑上的解压和复制不需要 npx、npm registry，也不需要再访问 GitHub。本 repo 不附带 skills 压缩包。请直接下载上游 [mattpocock/skills](https://github.com/mattpocock/skills) 的 source archive。已核对该 ZIP 含有复制所需的 skill 文件夹。
+
+1. 取得 ZIP。可在公司电脑下载；若这台电脑不能访问下载地址，就在能下载的环境取得后，再把 ZIP 拷到公司电脑。
+   - 当前 main：[skills main ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip)
+   - 或打开 [mattpocock/skills](https://github.com/mattpocock/skills)，点 **Code → Download ZIP**
+   - 若要固定版本，到 [Releases](https://github.com/mattpocock/skills/releases) 下载对应 tag 的 Source code (zip)
+2. 解压 ZIP。顶层目录名通常是 `skills-main`；tag 包则是 `skills-<version>`。进入同时包含 `engineering` 和 `productivity` 的 `skills` 目录。
+3. 只复制这两个目录里带 `SKILL.md` 的完整 skill 文件夹。不要只复制 Markdown，不要复制 `engineering/README.md` 或 `productivity/README.md`，也不要把 `engineering`、`productivity` 整层当成一个 skill。`setup-matt-pocock-skills` 还依赖同目录里的其他文件，所以必须复制整个文件夹。
+4. 把这些 skill 文件夹粘贴到当前用户的目标目录。`~` 是当前用户的 home directory，见 [OpenCode skills 说明](https://opencode.ai/docs/skills/)。当前公司在线安装使用 Skills CLI 的 `-g`，对应目录是 `~/.agents/skills/`，见 [Skills CLI 支持的 agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。OpenCode 也会搜索该目录。只放这一处，避免同一 skill ID 出现两份。
+
+| 系统 | 目标目录 | 怎样打开 |
+| --- | --- | --- |
+| macOS | `~/.agents/skills/` | Finder 按 **⇧ ⌘ G**，粘贴该路径后回车。目录不存在时，先在“终端”执行 `mkdir -p "$HOME/.agents/skills"`。 |
+| Windows | `%USERPROFILE%\.agents\skills\` | 文件资源管理器地址栏粘贴该路径后回车。目录不存在时，先在 PowerShell 执行 `New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"`。 |
+
+同名文件夹先跳过，避免覆盖自己改过的版本。复制完成后，目标目录中应能直接看到 `grill-me`、`grilling`、`setup-matt-pocock-skills` 这些 skill 文件夹，而不是再套一层 `engineering` 或 `productivity`。
+
+5. 先核对这些文件存在：
+
+```text
+macOS    ~/.agents/skills/grill-me/SKILL.md
+         ~/.agents/skills/grilling/SKILL.md
+         ~/.agents/skills/setup-matt-pocock-skills/SKILL.md
+
+Windows  %USERPROFILE%\.agents\skills\grill-me\SKILL.md
+         %USERPROFILE%\.agents\skills\grilling\SKILL.md
+         %USERPROFILE%\.agents\skills\setup-matt-pocock-skills\SKILL.md
+```
+
+macOS 可在“终端”执行：
+
+```sh
+ls "$HOME/.agents/skills/grill-me/SKILL.md" \
+   "$HOME/.agents/skills/grilling/SKILL.md" \
+   "$HOME/.agents/skills/setup-matt-pocock-skills/SKILL.md"
+```
+
+Windows 可在 PowerShell 执行：
+
+```powershell
+Get-Item "$HOME\.agents\skills\grill-me\SKILL.md",
+         "$HOME\.agents\skills\grilling\SKILL.md",
+         "$HOME\.agents\skills\setup-matt-pocock-skills\SKILL.md"
+```
+
+然后新开 OpenCode session，按第 2 节做第一次调用。展开 `skill` 工具结果，确认加载的是 `grill-me`，且来源目录是上面的用户级目录。复制安装后不要再跑 `npx skills list`。
 
 ## 2. 第一次调用
 
@@ -72,7 +125,7 @@ npx skills@latest list -a opencode -g
 | 工具 | 在 A 和 B 分别检查 |
 | --- | --- |
 | Codex | 查看 skill 详情或读取记录，核对来源为同一 `mattpocock-skills@mattpocock` plugin 及其 skill file。 |
-| OpenCode | 展开 `skill` 工具结果，核对 skill ID 和同一用户级基础目录，参见 [OpenCode skills 说明](https://opencode.ai/docs/skills/)。 |
+| OpenCode | 展开 `skill` 工具结果，核对 skill ID 和同一用户级基础目录。复制安装时应指向 `~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`），参见 [OpenCode skills 说明](https://opencode.ai/docs/skills/)。 |
 
 `grill-me` 会转交给 `grilling`。分别记录实际加载的 skill。只有名称或追问内容时，记为“来源未核实”。若来源指向旧副本，先检查重复安装。初次体验无需运行会写入项目文件的 `setup-matt-pocock-skills`。
 
